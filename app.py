@@ -1,34 +1,5 @@
-
-class Book:
-  def __init__(self, name, pages):
-    self.name = name
-    self.pages = pages
-    self.is_borrowed = False
-
-  def borrow(self):
-    self.is_borrowed = True
-
-  def get_book(self):
-    if self.is_borrowed == True:
-      return f"{self.name}...[{self.pages}]-----------[Borrowed]"
-    else:
-      return f"{self.name}...[{self.pages}]"
-
-class Book_Management:
-  books = []
-  def add_book(self, name, pages):
-    self.books.append(Book(name, pages))
-
-  def mark_book(self, num):
-    self.books[num-1].borrow()
-
-  def view_book(self):
-    print("-----Books-----")
-    for i, book in enumerate(self.books, start=1):
-      print(f"{i}. {book.get_book()}")
-
-  def remove_book(self, num):
-    self.books.pop(num - 1)
+from book_management import Book_Management
+from book import Book
 
 def main():
   manager = Book_Management()
@@ -56,9 +27,6 @@ def main():
         break
 
   print("Exited")
-
-
-
 
 def display():
   print("1. Add book")
